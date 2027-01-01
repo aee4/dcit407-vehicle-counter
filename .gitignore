@@ -1,0 +1,6 @@
+data/*.avi
+data/*.mp4
+results/videos/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/

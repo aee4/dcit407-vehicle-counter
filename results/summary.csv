@@ -1,0 +1,9 @@
+variant,method,mean_accuracy_pct,total_abs_error,predicted,reference,precision,recall,f1,mean_fps
+baseline,Frame differencing,55.5,27,79,54,0.633,0.926,0.752,713
+baseline,Running average,89.9,8,46,54,0.891,0.759,0.82,633
+baseline,MOG2,65.5,18,62,54,0.758,0.87,0.81,265
+baseline,KNN,64.0,19,61,54,0.721,0.815,0.765,279
+duplicate rule,Frame differencing,86.8,10,58,54,0.845,0.907,0.875,710
+duplicate rule,Running average,88.3,9,45,54,0.911,0.759,0.828,630
+duplicate rule,MOG2,90.0,7,51,54,0.922,0.87,0.895,266
+duplicate rule,KNN,85.7,10,50,54,0.88,0.815,0.846,280
