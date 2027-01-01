@@ -4,6 +4,10 @@ Counts vehicles crossing a virtual line in traffic video using **classical image
 
 University of Ghana, DCIT 407 Image Processing, Semester 1 2026/27, Topic 15.
 
+![All four methods running side by side on highway_b](results/gifs/compare_highway_b.gif)
+
+*All four methods running at once on one clip. Each tile shows its boxes, the counting line (it flashes yellow on a count) and its live count against the hand count. Full videos: [results/demo/](results/demo/).*
+
 ![Pipeline](results/figures/pipeline_steps.png)
 
 ## Results at a glance
@@ -17,7 +21,7 @@ Three public traffic clips, 54 vehicles in total. With the duplicate-crossing ru
 | MOG2 | **90.0%** | **0.92** | 0.87 | **0.90** | ~265 |
 | KNN | 85.7% | 0.88 | 0.81 | 0.85 | ~280 |
 
-The full report is in **[docs/REPORT.md](docs/REPORT.md)** and every number is in [results/summary.md](results/summary.md). Short annotated demo videos are in [results/demo/](results/demo/).
+The full report is in **[docs/REPORT.md](docs/REPORT.md)** and every number is in [results/summary.md](results/summary.md). Side-by-side comparison videos for every clip are in [results/demo/](results/demo/), and GIFs in [results/gifs/](results/gifs/).
 
 ## Run it in Google Colab (easiest)
 
@@ -37,6 +41,7 @@ python scripts/evaluate.py          # results/results.csv, summary.csv, summary.
 python scripts/sweep.py             # optional: settings sweep -> results/sweep.csv (~3 min)
 python scripts/make_figures.py      # results/figures/*.png
 python scripts/evaluate.py --videos # optional: annotated videos -> results/videos/
+python scripts/make_videos.py      # optional: 2x2 comparison videos + GIFs (needs ffmpeg)
 ```
 
 ## Repo layout
@@ -45,7 +50,7 @@ python scripts/evaluate.py --videos # optional: annotated videos -> results/vide
 vehicle_counter/      the pipeline (pipeline.py) and event matching (metrics.py)
 configs/clips.json    each clip: source URL, counting line, region of interest,
                       reference count and reference crossing frames
-scripts/              download_data, evaluate, sweep, make_figures
+scripts/              download_data, evaluate, sweep, make_figures, make_videos
 notebooks/            01 starter walkthrough, 02 full evaluation (Colab)
 results/              results tables, figures, demo videos
 docs/REPORT.md        the project report
